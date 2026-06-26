@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wawan's IELTS Band 7 — Road to July 25</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #0a0c12;
+    --surface: #111420;
+    --surface2: #181d2e;
+    --border: rgba(255,255,255,0.07);
+    --text: #e8eaf2;
+    --muted: #6b7280;
+    --accent: #4f7cff;
+    --accent2: #7c3aed;
+    --green: #22c55e;
+    --orange: #f59e0b;
+    --red: #ef4444;
+    --teal: #14b8a6;
+    --grad: linear-gradient(135deg, #4f7cff, #7c3aed);
+  }
+  [data-theme="light"] {
+    --bg: #f0f2f8;
+    --surface: #ffffff;
+    --surface2: #f5f7ff;
+    --border: rgba(0,0,0,0.08);
+    --text: #1a1d2e;
+    --muted: #6b7280;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+  
+  /* ── NAV ── */
+  .nav { position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(10,12,18,0.85); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); padding:0 24px; display:flex; align-items:center; height:60px; gap:32px; }
+  .nav-brand { font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:15px; background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; white-space:nowrap; }
+  .nav-tabs { display:flex; gap:4px; overflow-x:auto; flex:1; }
+  .nav-tab { padding:6px 14px; border-radius:8px; font-size:13px; font-weight:500; cursor:pointer; white-space:nowrap; border:none; background:transparent; color:var(--muted); transition:all .2s; }
+  .nav-tab:hover { color:var(--text); background:var(--surface2); }
+  .nav-tab.active { color:var(--accent); background:rgba(79,124,255,0.12); }
+  .nav-right { display:flex; gap:12px; align-items:center; }
+  .theme-btn { width:36px; height:36px; border-radius:8px; border:1px solid var(--border); background:var(--surface2); color:var(--muted); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:14px; }
+  
+  /* ── PAGES ── */
+  .page { display:none; padding-top:72px; min-height:100vh; }
+  .page.active { display:block; }
+  .container { max-width:1100px; margin:0 auto; padding:24px 20px; }
+  
+  /* ── HERO ── */
+  .hero { background:var(--surface); border-radius:20px; padding:48px 40px; margin-bottom:24px; position:relative; overflow:hidden; }
+  .hero::before { content:''; position:absolute; top:-80px; right:-80px; width:360px; height:360px; background:radial-gradient(circle, rgba(79,124,255,0.15), transparent 70%); }
+  .hero::after { content:''; position:absolute; bottom:-60px; left:20%; width:280px; height:280px; background:radial-gradient(circle, rgba(124,58,237,0.1), transparent 70%); }
+  .hero-top { display:flex; align-items:flex-start; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+  .hero-left h1 { font-family:'Space Grotesk',sans-serif; font-size:clamp(22px,3vw,36px); font-weight:700; line-height:1.2; margin-bottom:8px; }
+  .hero-left h1 span { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .hero-left p { color:var(--muted); font-size:14px; max-width:420px; }
+  .hero-stats { display:flex; gap:20px; flex-wrap:wrap; margin-top:32px; }
+  .hero-stat { background:var(--surface2); border:1px solid var(--border); border-radius:14px; padding:16px 20px; min-width:120px; }
+  .hero-stat .label { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px; }
+  .hero-stat .val { font-family:'Space Grotesk',sans-serif; font-size:26px; font-weight:700; }
+  .hero-stat .val.green { color:var(--green); }
+  .hero-stat .val.accent { color:var(--accent); }
+  .hero-stat .val.orange { color:var(--orange); }
+  
+  /* countdown ring */
+  .countdown-ring { display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .ring-svg { transform:rotate(-90deg); }
+  .ring-bg { fill:none; stroke:var(--border); stroke-width:6; }
+  .ring-fill { fill:none; stroke:url(#ringGrad); stroke-width:6; stroke-linecap:round; transition:stroke-dashoffset .8s ease; }
+  .ring-label { text-align:center; }
+  .ring-days { font-family:'Space Grotesk',sans-serif; font-size:28px; font-weight:700; color:var(--accent); line-height:1; }
+  .ring-sub { font-size:11px; color:var(--muted); }
+  
+  /* ── GRID CARDS ── */
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:24px; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:24px; }
+  @media(max-width:700px) { .grid2,.grid3 { grid-template-columns:1fr; } }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:20px; }
+  .card-title { font-size:13px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; margin-bottom:16px; display:flex; align-items:center; gap:8px; }
+  .card-title i { color:var(--accent); }
+  
+  /* ── SKILL BARS ── */
+  .skill-row { margin-bottom:14px; }
+  .skill-head { display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px; }
+  .skill-head .name { font-weight:500; }
+  .skill-head .score { color:var(--muted); font-size:12px; }
+  .bar-track { height:8px; background:var(--surface2); border-radius:4px; overflow:hidden; }
+  .bar-fill { height:100%; border-radius:4px; transition:width 1s ease; }
+  .bar-fill.listening { background:linear-gradient(90deg,#ef4444,#f59e0b); }
+  .bar-fill.reading  { background:linear-gradient(90deg,#f59e0b,#22c55e); }
+  .bar-fill.writing  { background:linear-gradient(90deg,#4f7cff,#7c3aed); }
+  .bar-fill.speaking { background:linear-gradient(90deg,#14b8a6,#4f7cff); }
+  .target-line { position:relative; }
+  .target-marker { position:absolute; top:-10px; width:2px; height:28px; background:rgba(255,255,255,0.3); border-radius:1px; }
+  
+  /* ── WEEK PLAN ── */
+  .week-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; margin-bottom:12px; overflow:hidden; }
+  .week-header { padding:16px 20px; display:flex; align-items:center; justify-content:space-between; cursor:pointer; gap:12px; }
+  .week-header:hover { background:var(--surface2); }
+  .week-badge { background:var(--grad); color:#fff; border-radius:8px; padding:3px 10px; font-size:11px; font-weight:600; white-space:nowrap; }
+  .week-title { font-size:14px; font-weight:600; flex:1; }
+  .week-meta { font-size:12px; color:var(--muted); }
+  .week-progress-bar { height:3px; background:var(--surface2); }
+  .week-progress-fill { height:100%; background:var(--grad); transition:width .5s; }
+  .week-body { display:none; padding:0 20px 16px; }
+  .week-body.open { display:block; }
+  .day-row { border-left:2px solid var(--border); padding:10px 0 10px 16px; margin-bottom:4px; position:relative; }
+  .day-row::before { content:''; width:8px; height:8px; background:var(--accent); border-radius:50%; position:absolute; left:-5px; top:14px; }
+  .day-name { font-size:12px; font-weight:600; color:var(--accent); margin-bottom:4px; }
+  .task-item { display:flex; align-items:flex-start; gap:10px; padding:6px 0; cursor:pointer; }
+  .task-cb { width:18px; height:18px; border:2px solid var(--border); border-radius:5px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:10px; transition:all .2s; margin-top:1px; }
+  .task-item.done .task-cb { background:var(--green); border-color:var(--green); color:#fff; }
+  .task-item.done .task-text { text-decoration:line-through; color:var(--muted); }
+  .task-text { font-size:13px; }
+  .task-tag { font-size:10px; padding:2px 7px; border-radius:4px; font-weight:600; margin-left:6px; }
+  .tag-writing  { background:rgba(79,124,255,.15); color:#4f7cff; }
+  .tag-listening{ background:rgba(239,68,68,.15); color:#ef4444; }
+  .tag-reading  { background:rgba(245,158,11,.15); color:#f59e0b; }
+  .tag-speaking { background:rgba(20,184,166,.15); color:#14b8a6; }
+  .tag-feedback { background:rgba(124,58,237,.15); color:#a78bfa; }
+  
+  /* ── MOCK TEST ── */
+  .score-input-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+  .score-field label { font-size:12px; color:var(--muted); display:block; margin-bottom:6px; }
+  .score-field input { width:100%; background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:10px 14px; color:var(--text); font-size:16px; font-family:'Space Grotesk',sans-serif; font-weight:600; outline:none; }
+  .score-field input:focus { border-color:var(--accent); }
+  .overall-display { background:var(--grad); border-radius:14px; padding:20px; text-align:center; margin-bottom:16px; }
+  .overall-display .label { font-size:12px; color:rgba(255,255,255,.7); margin-bottom:4px; }
+  .overall-display .band { font-family:'Space Grotesk',sans-serif; font-size:48px; font-weight:700; color:#fff; line-height:1; }
+  .btn { padding:10px 20px; border-radius:10px; border:none; cursor:pointer; font-size:13px; font-weight:600; transition:all .2s; }
+  .btn-primary { background:var(--grad); color:#fff; }
+  .btn-primary:hover { opacity:.9; transform:translateY(-1px); }
+  .btn-outline { background:transparent; border:1px solid var(--border); color:var(--text); }
+  .btn-outline:hover { background:var(--surface2); }
+  .btn-sm { padding:7px 14px; font-size:12px; }
+  
+  /* ── VOCAB ── */
+  .vocab-toolbar { display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap; }
+  .vocab-toolbar input, .vocab-toolbar select { background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:8px 14px; color:var(--text); font-size:13px; outline:none; flex:1; min-width:120px; }
+  .vocab-table { width:100%; border-collapse:collapse; font-size:13px; }
+  .vocab-table th { color:var(--muted); font-weight:600; text-align:left; padding:8px 12px; border-bottom:1px solid var(--border); font-size:11px; text-transform:uppercase; letter-spacing:.04em; }
+  .vocab-table td { padding:10px 12px; border-bottom:1px solid var(--border); vertical-align:middle; }
+  .vocab-table tr:hover { background:var(--surface2); }
+  .mastered-dot { width:8px; height:8px; border-radius:50%; display:inline-block; }
+  .vocab-form { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px; }
+  .vocab-form input, .vocab-form select { background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:8px 14px; color:var(--text); font-size:13px; outline:none; }
+  .vocab-form input::placeholder { color:var(--muted); }
+  
+  /* ── WRITING LOG ── */
+  .writing-form textarea { width:100%; background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; color:var(--text); font-size:13px; outline:none; resize:vertical; min-height:80px; font-family:inherit; }
+  .writing-form textarea::placeholder { color:var(--muted); }
+  .writing-entry { background:var(--surface2); border-radius:12px; padding:14px; margin-bottom:10px; }
+  .writing-entry-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+  .writing-entry-head .type { font-size:12px; font-weight:600; color:var(--accent); }
+  .writing-entry-head .band { font-family:'Space Grotesk',sans-serif; font-size:18px; font-weight:700; }
+  .criteria-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:10px; }
+  .crit-box { text-align:center; background:var(--surface); border-radius:8px; padding:8px 4px; }
+  .crit-box .crit-score { font-weight:700; font-size:15px; }
+  .crit-box .crit-label { font-size:10px; color:var(--muted); }
+  
+  /* ── GAMIFICATION ── */
+  .xp-bar-wrap { background:var(--surface2); border-radius:8px; height:14px; overflow:hidden; margin-bottom:8px; }
+  .xp-bar { height:100%; background:var(--grad); border-radius:8px; transition:width .8s ease; }
+  .badges-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(100px,1fr)); gap:12px; }
+  .badge-card { background:var(--surface2); border-radius:12px; padding:14px 10px; text-align:center; border:2px solid var(--border); transition:all .2s; }
+  .badge-card.earned { border-color:var(--accent); background:rgba(79,124,255,0.08); }
+  .badge-card .badge-icon { font-size:28px; margin-bottom:8px; }
+  .badge-card .badge-name { font-size:11px; font-weight:600; }
+  .badge-card .badge-sub { font-size:10px; color:var(--muted); margin-top:2px; }
+  .badge-card:not(.earned) { opacity:0.45; filter:grayscale(1); }
+  
+  /* ── MOTIVATION ── */
+  .quote-box { background:var(--grad); border-radius:16px; padding:28px 28px; text-align:center; margin-bottom:20px; position:relative; overflow:hidden; }
+  .quote-box::before { content:'\201C'; position:absolute; top:-10px; left:20px; font-size:120px; opacity:.1; font-family:serif; color:#fff; }
+  .quote-text { font-size:clamp(14px,2vw,18px); font-weight:500; color:#fff; line-height:1.6; position:relative; }
+  .quote-attr { font-size:12px; color:rgba(255,255,255,.6); margin-top:10px; position:relative; }
+  .vision-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px; }
+  .vision-card { background:var(--surface2); border-radius:14px; padding:20px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:10px; border:1px solid var(--border); }
+  .vision-card .v-icon { font-size:36px; }
+  .vision-card .v-title { font-weight:600; font-size:14px; }
+  .vision-card .v-desc { font-size:12px; color:var(--muted); }
+  
+  /* ── ANALYTICS ── */
+  .chart-wrap { position:relative; height:220px; }
+  
+  /* ── UTILITIES ── */
+  .tag-pill { display:inline-flex; align-items:center; gap:5px; font-size:11px; padding:3px 10px; border-radius:20px; font-weight:600; }
+  .section-heading { font-family:'Space Grotesk',sans-serif; font-size:20px; font-weight:700; margin-bottom:4px; }
+  .section-sub { font-size:13px; color:var(--muted); margin-bottom:20px; }
+  .divider { height:1px; background:var(--border); margin:20px 0; }
+  .empty { text-align:center; color:var(--muted); padding:32px; font-size:13px; }
+  
+  /* scrollbar */
+  ::-webkit-scrollbar { width:6px; height:6px; }
+  ::-webkit-scrollbar-track { background:transparent; }
+  ::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
+  
+  /* toast */
+  .toast { position:fixed; bottom:24px; right:24px; background:#1e2435; border:1px solid var(--border); border-radius:12px; padding:12px 18px; font-size:13px; z-index:999; transform:translateY(80px); opacity:0; transition:all .3s; max-width:320px; }
+  .toast.show { transform:translateY(0); opacity:1; }
+
+  /* ── EDITABLE PLAN ── */
+  .plan-toolbar { display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap; align-items:center; justify-content:space-between; }
+  .plan-filters { display:flex; gap:8px; flex-wrap:wrap; }
+  .filter-chip { padding:6px 14px; border-radius:20px; font-size:12px; font-weight:600; border:1px solid var(--border); background:var(--surface2); color:var(--muted); cursor:pointer; transition:all .15s; }
+  .filter-chip.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .filter-chip.overdue-chip.active { background:var(--red); border-color:var(--red); }
+
+  .task-row-edit { display:flex; align-items:flex-start; gap:10px; padding:10px 0; border-bottom:1px solid var(--border); }
+  .task-row-edit:last-child { border-bottom:none; }
+  .task-main { flex:1; min-width:0; }
+  .task-due-badge { font-size:11px; padding:2px 8px; border-radius:6px; font-weight:600; white-space:nowrap; }
+  .due-ok { background:rgba(34,197,94,.12); color:var(--green); }
+  .due-soon { background:rgba(245,158,11,.12); color:var(--orange); }
+  .due-late { background:rgba(239,68,68,.15); color:var(--red); }
+  .due-done { background:rgba(107,114,128,.15); color:var(--muted); }
+  .task-row-edit.is-overdue { background:rgba(239,68,68,0.05); border-radius:8px; padding-left:8px; margin-left:-8px; margin-right:-8px; padding-right:8px;}
+  
+  .icon-btn { width:28px; height:28px; border-radius:7px; border:1px solid var(--border); background:var(--surface2); color:var(--muted); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:11px; flex-shrink:0; transition:all .15s; }
+  .icon-btn:hover { color:var(--text); background:var(--border); }
+  .icon-btn.danger:hover { color:var(--red); border-color:var(--red); }
+  
+  .add-task-form { background:var(--surface2); border:1px dashed var(--border); border-radius:12px; padding:14px; margin-top:10px; }
+  .add-task-form-row { display:grid; grid-template-columns:2fr 1fr 1fr auto; gap:8px; margin-bottom:8px; }
+  .add-task-form input, .add-task-form select { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:7px 10px; color:var(--text); font-size:12px; outline:none; width:100%; }
+  @media(max-width:700px){ .add-task-form-row { grid-template-columns:1fr; } }
+  
+  .edit-inline-input { background:var(--surface); border:1px solid var(--accent); border-radius:6px; padding:4px 8px; color:var(--text); font-size:13px; width:100%; outline:none; }
+  
+  .overdue-mini { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 10px; background:var(--surface2); border-radius:8px; margin-bottom:6px; font-size:12px; }
+  .overdue-mini .days-late { color:var(--red); font-weight:700; white-space:nowrap; }
+  
+  .week-add-day-btn { font-size:11px; color:var(--accent); background:none; border:none; cursor:pointer; padding:6px 0; font-weight:600; }
+  .import-export-bar { display:flex; gap:8px; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand">🎯 IELTS B7</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('dashboard')"><i class="fa fa-gauge-high"></i> Dashboard</button>
+    <button class="nav-tab" onclick="showPage('plan')"><i class="fa fa-calendar-days"></i> Study Plan</button>
+    <button class="nav-tab" onclick="showPage('mocktest')"><i class="fa fa-pencil"></i> Mock Test</button>
+    <button class="nav-tab" onclick="showPage('writing')"><i class="fa fa-file-pen"></i> Writing Log</button>
+    <button class="nav-tab" onclick="showPage('vocab')"><i class="fa fa-book"></i> Vocabulary</button>
+    <button class="nav-tab" onclick="showPage('analytics')"><i class="fa fa-chart-line"></i> Analytics</button>
+    <button class="nav-tab" onclick="showPage('badges')"><i class="fa fa-trophy"></i> Badges</button>
+    <button class="nav-tab" onclick="showPage('motivation')"><i class="fa fa-fire"></i> Motivation</button>
+  </div>
+  <div class="nav-right">
+    <button class="theme-btn" onclick="toggleTheme()" title="Toggle theme"><i class="fa fa-circle-half-stroke"></i></button>
+  </div>
+</nav>
+
+<!-- ═══════════════ DASHBOARD ═══════════════ -->
+<div id="page-dashboard" class="page active">
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-top">
+      <div class="hero-left">
+        <h1>Road to <span>Band 7.0</span></h1>
+        <p>Wawan Ridwan · IELTS Advantage VIP · Test: Saturday, July 25, 2026</p>
+      </div>
+      <div class="countdown-ring">
+        <svg width="90" height="90" class="ring-svg">
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:#4f7cff"/>
+              <stop offset="100%" style="stop-color:#7c3aed"/>
+            </linearGradient>
+          </defs>
+          <circle class="ring-bg" cx="45" cy="45" r="38"/>
+          <circle class="ring-fill" id="ringCircle" cx="45" cy="45" r="38" stroke-dasharray="238.76" stroke-dashoffset="238.76"/>
+        </svg>
+        <div class="ring-label" style="margin-top:-68px; position:relative; z-index:1;">
+          <div class="ring-days" id="daysLeft">—</div>
+          <div class="ring-sub">days left</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="label">Current Avg</div>
+        <div class="val orange">5.9</div>
+      </div>
+      <div class="hero-stat">
+        <div class="label">Target</div>
+        <div class="val accent">7.0</div>
+      </div>
+      <div class="hero-stat">
+        <div class="label">Gap</div>
+        <div class="val" style="color:var(--red)">1.1</div>
+      </div>
+      <div class="hero-stat">
+        <div class="label">Study Hours</div>
+        <div class="val green">63 hrs</div>
+      </div>
+      <div class="hero-stat">
+        <div class="label">Modules</div>
+        <div class="val" style="color:var(--teal)">66 total</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="overdueCard" style="display:none; margin-bottom:24px; border-color:rgba(239,68,68,0.4); background:linear-gradient(135deg, rgba(239,68,68,0.08), var(--surface));">
+    <div class="card-title" style="color:var(--red)"><i class="fa fa-triangle-exclamation" style="color:var(--red)"></i> Terlambat / Overdue Tasks <span id="overdueCount" style="background:var(--red);color:#fff;border-radius:10px;padding:1px 9px;font-size:11px;margin-left:6px">0</span></div>
+    <div id="overdueList"></div>
+    <div style="font-size:12px;color:var(--muted);margin-top:8px"><i class="fa fa-circle-info"></i> Buka <strong>Study Plan</strong> untuk reschedule atau tandai selesai.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title"><i class="fa fa-signal"></i> Skill Scores</div>
+      <div class="skill-row">
+        <div class="skill-head"><span class="name">🎧 Listening</span><span class="score">5.5 → 7.0 &nbsp;<span style="color:var(--red)">+1.5 ⚠</span></span></div>
+        <div class="bar-track target-line" style="position:relative">
+          <div class="bar-fill listening" style="width:55%"></div>
+          <div class="target-marker" style="left:70%"></div>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-head"><span class="name">📖 Reading</span><span class="score">6.0 → 7.0 &nbsp;<span style="color:var(--orange)">+1.0</span></span></div>
+        <div class="bar-track target-line" style="position:relative">
+          <div class="bar-fill reading" style="width:60%"></div>
+          <div class="target-marker" style="left:70%"></div>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-head"><span class="name">✍️ Writing T1</span><span class="score">6.0 → 7.0 &nbsp;<span style="color:var(--orange)">+1.0</span></span></div>
+        <div class="bar-track target-line" style="position:relative">
+          <div class="bar-fill writing" style="width:60%"></div>
+          <div class="target-marker" style="left:70%"></div>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-head"><span class="name">✍️ Writing T2</span><span class="score">6.0 → 7.0 &nbsp;<span style="color:var(--orange)">+1.0</span></span></div>
+        <div class="bar-track target-line" style="position:relative">
+          <div class="bar-fill writing" style="width:60%"></div>
+          <div class="target-marker" style="left:70%"></div>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-head"><span class="name">🗣️ Speaking</span><span class="score">6.0 → 7.0 &nbsp;<span style="color:var(--orange)">+1.0</span></span></div>
+        <div class="bar-track target-line" style="position:relative">
+          <div class="bar-fill speaking" style="width:60%"></div>
+          <div class="target-marker" style="left:70%"></div>
+        </div>
+      </div>
+      <div style="margin-top:10px; font-size:11px; color:var(--muted);">▏ target line = Band 7.0</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><i class="fa fa-chart-radar"></i> Radar Overview</div>
+      <div class="chart-wrap"><canvas id="radarChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid3">
+    <div class="card">
+      <div class="card-title"><i class="fa fa-list-check"></i> Module Progress</div>
+      <div style="font-size:13px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span>Writing Task 2</span><span id="wt2prog">0/12</span></div>
+        <div class="bar-track" style="margin-bottom:12px"><div class="bar-fill writing" id="wt2bar" style="width:0%"></div></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span>Writing Task 1</span><span id="wt1prog">0/12</span></div>
+        <div class="bar-track" style="margin-bottom:12px"><div class="bar-fill writing" id="wt1bar" style="width:0%"></div></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span>Listening</span><span id="lisprog">0/20</span></div>
+        <div class="bar-track" style="margin-bottom:12px"><div class="bar-fill listening" id="lisbar" style="width:0%"></div></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span>Speaking</span><span id="spkprog">0/10</span></div>
+        <div class="bar-track" style="margin-bottom:12px"><div class="bar-fill speaking" id="spkbar" style="width:0%"></div></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span>Reading</span><span id="rdgprog">0/12</span></div>
+        <div class="bar-track"><div class="bar-fill reading" id="rdgbar" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><i class="fa fa-calendar-check"></i> Feedback Sessions</div>
+      <div style="font-size:13px;">
+        <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+          <span id="fs1dot" class="mastered-dot" style="background:var(--red)"></span>
+          <div>
+            <div style="font-weight:600">Session 1 — Task 2 Opinion</div>
+            <div style="color:var(--muted);font-size:11px">Submit: Sun June 21</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+          <span id="fs2dot" class="mastered-dot" style="background:var(--red)"></span>
+          <div>
+            <div style="font-weight:600">Session 2 — Task 1 Graph/Chart</div>
+            <div style="color:var(--muted);font-size:11px">Submit: Wed July 1</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+          <span id="fs3dot" class="mastered-dot" style="background:var(--red)"></span>
+          <div>
+            <div style="font-weight:600">Session 3 — Task 2 Discussion</div>
+            <div style="color:var(--muted);font-size:11px">Submit: Thu July 16</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:8px 0">
+          <span id="fs4dot" class="mastered-dot" style="background:var(--red)"></span>
+          <div>
+            <div style="font-weight:600">Session 4 — Task 1 Process/Map</div>
+            <div style="color:var(--muted);font-size:11px">Submit: Thu July 23</div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div style="font-size:11px;color:var(--muted)">Click to mark submitted:</div>
+        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+          <button class="btn btn-sm btn-outline" onclick="toggleFS(1)">FS1</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleFS(2)">FS2</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleFS(3)">FS3</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleFS(4)">FS4</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><i class="fa fa-clock"></i> Weekly Schedule</div>
+      <div style="font-size:13px;">
+        <div style="padding:8px 0;border-bottom:1px solid var(--border)">
+          <div style="font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">Weekdays</div>
+          <div style="display:flex;gap:8px;margin-bottom:4px"><span style="background:var(--surface2);padding:2px 8px;border-radius:6px;font-size:12px">05:00–06:00</span><span>IELTS modules</span></div>
+          <div style="display:flex;gap:8px;margin-bottom:4px"><span style="background:var(--surface2);padding:2px 8px;border-radius:6px;font-size:12px">12:00–13:00</span><span>Vocabulary</span></div>
+          <div style="display:flex;gap:8px"><span style="background:var(--surface2);padding:2px 8px;border-radius:6px;font-size:12px">21:00–22:00</span><span>Reading practice</span></div>
+        </div>
+        <div style="padding:8px 0">
+          <div style="font-weight:600;color:var(--green);font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">Weekend</div>
+          <div style="display:flex;gap:8px"><span style="background:var(--surface2);padding:2px 8px;border-radius:6px;font-size:12px">4–6 hrs</span><span>2× daily sessions</span></div>
+          <div style="margin-top:8px;font-size:12px;color:var(--muted)">→ Saturday: 2 hrs morning block<br>→ Sunday: 2 hrs morning block</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════════ STUDY PLAN ═══════════════ -->
+<div id="page-plan" class="page">
+<div class="container">
+  <div class="section-heading">7-Week Study Plan — Editable</div>
+  <div class="section-sub">IELTS Advantage VIP · June 10 – July 24, 2026 · 9 hrs/week · 63 hrs total</div>
+
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 18px;margin-bottom:20px;font-size:13px;display:flex;align-items:flex-start;gap:12px;">
+    <i class="fa fa-circle-info" style="color:var(--accent);font-size:16px;margin-top:2px"></i>
+    <span><strong>Cara pakai:</strong> Klik week untuk expand. Checklist task untuk tandai selesai. Klik ✏️ untuk edit nama/tanggal, 🗑️ untuk hapus, atau tambah task baru manual di tiap hari / minggu. Task yang lewat tanggal tapi belum selesai akan otomatis muncul sebagai <span style="color:var(--red);font-weight:600">terlambat</span> di sini dan di Dashboard.</span>
+  </div>
+
+  <div class="plan-toolbar">
+    <div class="plan-filters">
+      <button class="filter-chip active" data-filter="all" onclick="setPlanFilter('all',this)">Semua</button>
+      <button class="filter-chip overdue-chip" data-filter="overdue" onclick="setPlanFilter('overdue',this)"><i class="fa fa-triangle-exclamation"></i> Terlambat (<span id="filterOverdueCount">0</span>)</button>
+      <button class="filter-chip" data-filter="upcoming" onclick="setPlanFilter('upcoming',this)">Mendatang</button>
+      <button class="filter-chip" data-filter="done" onclick="setPlanFilter('done',this)">Selesai</button>
+    </div>
+    <div class="import-export-bar">
+      <button class="btn btn-sm btn-outline" onclick="exportPlanData()"><i class="fa fa-download"></i> Export Data</button>
+      <button class="btn btn-sm btn-outline" onclick="document.getElementById('importFile').click()"><i class="fa fa-upload"></i> Import</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importPlanData(event)">
+      <button class="btn btn-sm" style="background:rgba(239,68,68,.15);color:#ef4444;border:1px solid rgba(239,68,68,.3)" onclick="resetPlanData()"><i class="fa fa-rotate-left"></i> Reset</button>
+    </div>
+  </div>
+
+  <div id="weekPlansContainer"></div>
+
+  <button class="btn btn-outline" style="margin-top:8px;width:100%" onclick="openAddWeekForm()"><i class="fa fa-plus"></i> Tambah Week / Module Baru</button>
+  <div id="addWeekForm" style="display:none" class="add-task-form">
+    <div class="add-task-form-row" style="grid-template-columns:1fr 2fr 1fr">
+      <input type="text" id="newWeekLabel" placeholder="Label (ex: Week 8)">
+      <input type="text" id="newWeekKey" placeholder="Target minggu ini...">
+      <button class="btn btn-sm btn-primary" onclick="addWeek()">Tambah</button>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="card-title"><i class="fa fa-gauge"></i> Overall Completion</div>
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+      <div style="flex:1;min-width:180px">
+        <div class="bar-track" style="height:12px"><div class="bar-fill writing" id="overallBar" style="width:0%"></div></div>
+      </div>
+      <div style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700" id="overallPct">0%</div>
+      <div style="font-size:13px;color:var(--muted)" id="overallCount">0/63 sessions done</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════ MOCK TEST ═══════════════ -->
+<div id="page-mocktest" class="page">
+<div class="container">
+  <div class="section-heading">Mock Test Calculator</div>
+  <div class="section-sub">Enter your practice scores to calculate official IELTS Overall Band</div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title"><i class="fa fa-keyboard"></i> Enter Scores</div>
+      <div class="score-input-row">
+        <div class="score-field">
+          <label>🎧 Listening (0–9)</label>
+          <input type="number" id="lisScore" min="0" max="9" step="0.5" placeholder="5.5" oninput="calcOverall()">
+        </div>
+        <div class="score-field">
+          <label>📖 Reading (0–9)</label>
+          <input type="number" id="rdgScore" min="0" max="9" step="0.5" placeholder="6.0" oninput="calcOverall()">
+        </div>
+        <div class="score-field">
+          <label>✍️ Writing (0–9)</label>
+          <input type="number" id="wrtScore" min="0" max="9" step="0.5" placeholder="6.0" oninput="calcOverall()">
+        </div>
+        <div class="score-field">
+          <label>🗣️ Speaking (0–9)</label>
+          <input type="number" id="spkScore" min="0" max="9" step="0.5" placeholder="6.0" oninput="calcOverall()">
+        </div>
+      </div>
+      <div class="overall-display">
+        <div class="label">OVERALL BAND</div>
+        <div class="band" id="overallBand">—</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="saveMockTest()"><i class="fa fa-floppy-disk"></i> Save Result</button>
+        <button class="btn btn-outline" onclick="clearMockInputs()">Clear</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><i class="fa fa-history"></i> Test History</div>
+      <div id="mockHistory"><div class="empty">No tests saved yet.<br>Run your first mock test!</div></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:0">
+    <div class="card-title"><i class="fa fa-chart-line"></i> Score Trend</div>
+    <div class="chart-wrap"><canvas id="trendChart"></canvas></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════ WRITING LOG ═══════════════ -->
+<div id="page-writing" class="page">
+<div class="container">
+  <div class="section-heading">Writing Evaluation Log</div>
+  <div class="section-sub">Track essays, band predictions, and feedback progress across all sessions</div>
+
+  <div class="card" style="margin-bottom:20px">
+    <div class="card-title"><i class="fa fa-plus"></i> Add Writing Entry</div>
+    <div class="writing-form">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:10px">
+        <div><label style="font-size:12px;color:var(--muted);display:block;margin-bottom:5px">Task Type</label>
+          <select id="wtType" style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:8px 12px;color:var(--text);font-size:13px;outline:none">
+            <option>Task 2 — Opinion</option><option>Task 2 — Discussion</option><option>Task 2 — Problems/Solutions</option>
+            <option>Task 2 — Advantages/Disadvantages</option><option>Task 2 — Double Question</option>
+            <option>Task 1 — Graph/Chart</option><option>Task 1 — Process</option><option>Task 1 — Map</option>
+          </select>
+        </div>
+        <div><label style="font-size:12px;color:var(--muted);display:block;margin-bottom:5px">Date</label>
+          <input type="date" id="wtDate" style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:8px 12px;color:var(--text);font-size:13px;outline:none">
+        </div>
+        <div><label style="font-size:12px;color:var(--muted);display:block;margin-bottom:5px">Band Prediction</label>
+          <input type="number" id="wtBand" min="1" max="9" step="0.5" placeholder="6.0" style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:8px 12px;color:var(--text);font-size:13px;outline:none">
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-bottom:10px">
+        <div><label style="font-size:12px;color:var(--muted);display:block;margin-bottom:5px">Task Response</label>
+          <input type="number" id="crTR" min="1" max="9" step="0.5" placeholder="6.0" style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:8px 12px;color:var(--text);font-size:13px;outline:none">
+        </div>
+        <div><label style="font-size:12px;color:var(--muted);display:block;margin-bottom:5px">Coherence</label>
+          <input type="number" id="crCC" min="1" max="9" step="0.5" placeholder="6.0" style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:8px 12px;color:var(--text);font-size:13px;outline:none">
+        </div>
+        <div><label style="font-size:12px;color:var(--muted);display:block;margin-bottom:5px">Lexical Resource</label>
+          <input type="number" id="crLR" min="1" max="9" step="0.5" placeholder="6.0" style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:8px 12px;color:var(--text);font-size:13px;outline:none">
+        </div>
+        <div><label style="font-size:12px;color:var(--muted);display:block;margin-bottom:5px">Grammar (GRA)</label>
+          <input type="number" id="crGRA" min="1" max="9" step="0.5" placeholder="6.0" style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:8px 12px;color:var(--text);font-size:13px;outline:none">
+        </div>
+      </div>
+      <textarea id="wtNotes" placeholder="Essay notes, feedback received, areas to improve..." style="margin-bottom:10px"></textarea>
+      <button class="btn btn-primary" onclick="saveWriting()"><i class="fa fa-floppy-disk"></i> Save Entry</button>
+    </div>
+  </div>
+
+  <div id="writingLog"><div class="empty">No writing entries yet.</div></div>
+</div>
+</div>
+
+<!-- ═══════════════ VOCABULARY ═══════════════ -->
+<div id="page-vocab" class="page">
+<div class="container">
+  <div class="section-heading">Vocabulary Tracker</div>
+  <div class="section-sub">Build your IELTS Academic wordbank — track, filter, and master key vocabulary</div>
+
+  <div class="card" style="margin-bottom:20px">
+    <div class="card-title"><i class="fa fa-plus"></i> Add Word</div>
+    <div class="vocab-form">
+      <input type="text" id="vWord" placeholder="Word / Phrase">
+      <input type="text" id="vMeaning" placeholder="Meaning (Bahasa Indonesia ok)">
+      <input type="text" id="vExample" placeholder="Example sentence">
+      <select id="vCat">
+        <option value="Academic">Academic</option>
+        <option value="Writing">Writing</option>
+        <option value="Speaking">Speaking</option>
+        <option value="Topic">Topic Vocab</option>
+        <option value="Collocation">Collocation</option>
+      </select>
+    </div>
+    <button class="btn btn-primary btn-sm" onclick="addVocab()"><i class="fa fa-plus"></i> Add Word</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="fa fa-search"></i> Word Bank — <span id="vocabCount">0</span> words &nbsp;|&nbsp; Mastered: <span id="masteredCount">0</span></div>
+    <div class="vocab-toolbar">
+      <input type="text" id="vocabSearch" placeholder="Search words..." oninput="renderVocab()">
+      <select id="vocabFilter" onchange="renderVocab()">
+        <option value="">All categories</option>
+        <option>Academic</option><option>Writing</option><option>Speaking</option><option>Topic</option><option>Collocation</option>
+      </select>
+      <select id="masteredFilter" onchange="renderVocab()">
+        <option value="">All status</option>
+        <option value="yes">Mastered</option>
+        <option value="no">Learning</option>
+      </select>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="vocab-table">
+        <thead>
+          <tr>
+            <th>Word</th><th>Meaning</th><th>Example</th><th>Category</th><th>Status</th><th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="vocabBody"></tbody>
+      </table>
+    </div>
+    <div id="vocabEmpty" class="empty" style="display:none">No words found. Add your first vocabulary!</div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════ ANALYTICS ═══════════════ -->
+<div id="page-analytics" class="page">
+<div class="container">
+  <div class="section-heading">Progress Analytics</div>
+  <div class="section-sub">Visual tracking of your IELTS journey — score trends, hours logged, and Band 7 forecast</div>
+
+  <div class="grid3" style="margin-bottom:20px">
+    <div class="card" style="text-align:center">
+      <div class="card-title" style="justify-content:center"><i class="fa fa-clock"></i> Hours Logged</div>
+      <div style="font-family:'Space Grotesk',sans-serif;font-size:42px;font-weight:700;color:var(--accent)" id="hoursLogged">0</div>
+      <div style="font-size:12px;color:var(--muted)">of 63 total</div>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="card-title" style="justify-content:center"><i class="fa fa-tasks"></i> Tasks Done</div>
+      <div style="font-family:'Space Grotesk',sans-serif;font-size:42px;font-weight:700;color:var(--green)" id="tasksDone">0</div>
+      <div style="font-size:12px;color:var(--muted)">of 63 sessions</div>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="card-title" style="justify-content:center"><i class="fa fa-book"></i> Words Learned</div>
+      <div style="font-family:'Space Grotesk',sans-serif;font-size:42px;font-weight:700;color:var(--teal)" id="wordsLearned">0</div>
+      <div style="font-size:12px;color:var(--muted)">vocabulary entries</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title"><i class="fa fa-chart-line"></i> Mock Test Score Trend</div>
+      <div class="chart-wrap"><canvas id="analyticsChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="fa fa-chart-bar"></i> Skills Comparison</div>
+      <div class="chart-wrap"><canvas id="skillsBarChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:0">
+    <div class="card-title"><i class="fa fa-road"></i> Band 7 Forecast</div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:16px">Based on your study progress and sessions completed</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px" id="forecastGrid">
+      <!-- filled by JS -->
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════ BADGES ═══════════════ -->
+<div id="page-badges" class="page">
+<div class="container">
+  <div class="section-heading">Achievements & XP</div>
+  <div class="section-sub">Track your milestones and keep your motivation high</div>
+
+  <div class="card" style="margin-bottom:20px">
+    <div class="card-title"><i class="fa fa-star"></i> Experience Points</div>
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:8px">
+      <div style="font-family:'Space Grotesk',sans-serif;font-size:13px;color:var(--muted)">Level <span id="xpLevel" style="color:var(--accent);font-size:18px;font-weight:700">1</span></div>
+      <div style="flex:1">
+        <div class="xp-bar-wrap"><div class="xp-bar" id="xpBar" style="width:5%"></div></div>
+      </div>
+      <div style="font-size:13px;color:var(--muted)"><span id="xpVal">0</span> XP</div>
+    </div>
+    <div style="font-size:12px;color:var(--muted)">Earn XP by completing study sessions, adding vocabulary, and logging mock tests.</div>
+  </div>
+
+  <div class="badges-grid" id="badgesGrid"></div>
+</div>
+</div>
+
+<!-- ═══════════════ MOTIVATION ═══════════════ -->
+<div id="page-motivation" class="page">
+<div class="container">
+  <div class="section-heading">Motivation Center</div>
+  <div class="section-sub">Your "why" — keep this visible on the hardest study days</div>
+
+  <div class="quote-box" id="quoteBox">
+    <div class="quote-text" id="quoteText">Loading your daily inspiration...</div>
+    <div class="quote-attr" id="quoteAttr">—</div>
+  </div>
+  <div style="text-align:center;margin-bottom:28px">
+    <button class="btn btn-outline" onclick="newQuote()"><i class="fa fa-rotate-right"></i> New Quote</button>
+  </div>
+
+  <div class="section-heading" style="font-size:16px;margin-bottom:16px">🎯 Your Vision Board</div>
+  <div class="vision-grid" style="margin-bottom:32px">
+    <div class="vision-card">
+      <div class="v-icon">🎓</div>
+      <div class="v-title">Graduate Admission</div>
+      <div class="v-desc">IELTS 7.0 unlocks your Master's application to New Zealand, Netherlands & more</div>
+    </div>
+    <div class="vision-card">
+      <div class="v-icon">✈️</div>
+      <div class="v-title">International Career</div>
+      <div class="v-desc">Program Manager / Business Improvement roles on the global stage</div>
+    </div>
+    <div class="vision-card">
+      <div class="v-icon">👨‍👩‍👧‍👦</div>
+      <div class="v-title">Family Future</div>
+      <div class="v-desc">A better life and expanded opportunities for your 3 children</div>
+    </div>
+    <div class="vision-card">
+      <div class="v-icon">🌏</div>
+      <div class="v-title">Global Leadership</div>
+      <div class="v-desc">PgMP + MBA + IELTS 7 = an unstoppable profile for global leadership</div>
+    </div>
+    <div class="vision-card">
+      <div class="v-icon">📜</div>
+      <div class="v-title">Scholarship Eligibility</div>
+      <div class="v-desc">Manaaki NZ, LPDP, ADB — all gated by your IELTS result</div>
+    </div>
+    <div class="vision-card">
+      <div class="v-icon">🏆</div>
+      <div class="v-title">Band 7 Achieved</div>
+      <div class="v-desc">July 25, 2026 — 63 hours of disciplined work rewarded</div>
+    </div>
+  </div>
+
+  <div class="section-heading" style="font-size:16px;margin-bottom:16px">💪 Wawan's Commitment</div>
+  <div class="card">
+    <div style="font-size:14px;line-height:1.8;color:var(--text)">
+      <p style="margin-bottom:12px">You wake at <strong>04:00</strong> when the world is still dark. You have a full-time role as Senior Business Improvement Manager at Merdeka Copper Gold, three children counting on you, a commute that bookends your day. Yet here you are — carving 9 hours a week out of nothing, because you know what's on the other side.</p>
+      <p style="margin-bottom:12px">Every module completed at 05:00 before Jakarta wakes up is a brick in the foundation of your international future. Every vocabulary card at lunch is one more word that will carry your ideas across the world. Every reading set at 21:00 after a full day is proof of your discipline.</p>
+      <p style="color:var(--accent);font-weight:600">Band 7.0. July 25, 2026. Your family. Your legacy. Let's go.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════ DATA ═══════════════
+// Each task now carries an explicit ISO due date so we can detect overdue items automatically.
+const DEFAULT_WEEK_PLAN = [
+  {
+    id:"w1", week: 1, label: "Week 1", dates: "June 10–14", key: "Establish Listening & Reading baselines, begin Writing Task 2",
+    days: [
+      { date: "Wed Jun 10", iso:"2026-06-10", tasks: [{ id:"w1d1t1", text:"Listening — Are You Ready? (self-assessment)", tag:"listening", due:"2026-06-10" }] },
+      { date: "Thu Jun 11", iso:"2026-06-11", tasks: [{ id:"w1d2t1", text:"Reading — Are You Ready? (self-assessment)", tag:"reading", due:"2026-06-11" }] },
+      { date: "Fri Jun 12", iso:"2026-06-12", tasks: [{ id:"w1d3t1", text:"Writing Task 2 — Welcome and Overview", tag:"writing", due:"2026-06-12" }] },
+      { date: "Sat Jun 13", iso:"2026-06-13", tasks: [
+        { id:"w1d4t1", text:"Writing Task 2 — Understand and Analyse ANY Task 2 Question", tag:"writing", due:"2026-06-13" },
+        { id:"w1d4t2", text:"Writing Task 2 — How to Think Like an Examiner", tag:"writing", due:"2026-06-13" }
+      ]},
+      { date: "Sun Jun 14", iso:"2026-06-14", tasks: [
+        { id:"w1d5t1", text:"Writing Task 2 — Ideas and Reducing Language Errors", tag:"writing", due:"2026-06-14" },
+        { id:"w1d5t2", text:"Writing Task 2 — Introductions", tag:"writing", due:"2026-06-14" }
+      ]}
+    ]
+  },
+  {
+    id:"w2", week: 2, label: "Week 2", dates: "June 15–21", key: "Complete all Writing Task 2 modules + submit Feedback Session 1",
+    days: [
+      { date: "Mon Jun 15", iso:"2026-06-15", tasks: [{ id:"w2d1t1", text:"Writing Task 2 — Main Body Paragraphs", tag:"writing", due:"2026-06-15" }] },
+      { date: "Tue Jun 16", iso:"2026-06-16", tasks: [{ id:"w2d2t1", text:"Writing Task 2 — Conclusions and Review", tag:"writing", due:"2026-06-16" }] },
+      { date: "Wed Jun 17", iso:"2026-06-17", tasks: [{ id:"w2d3t1", text:"Writing Task 2 — Opinion Essays", tag:"writing", due:"2026-06-17" }] },
+      { date: "Thu Jun 18", iso:"2026-06-18", tasks: [{ id:"w2d4t1", text:"Writing Task 2 — Discussion Essays", tag:"writing", due:"2026-06-18" }] },
+      { date: "Fri Jun 19", iso:"2026-06-19", tasks: [{ id:"w2d5t1", text:"Writing Task 2 — Problems/Causes and Solutions", tag:"writing", due:"2026-06-19" }] },
+      { date: "Sat Jun 20", iso:"2026-06-20", tasks: [
+        { id:"w2d6t1", text:"Writing Task 2 — Advantages and Disadvantages", tag:"writing", due:"2026-06-20" },
+        { id:"w2d6t2", text:"Writing Task 2 — Double Questions", tag:"writing", due:"2026-06-20" }
+      ]},
+      { date: "Sun Jun 21", iso:"2026-06-21", tasks: [
+        { id:"w2d7t1", text:"⭐ FEEDBACK SESSION 1: Submit Task 2 Opinion Essay for expert feedback", tag:"feedback", due:"2026-06-21" },
+        { id:"w2d7t2", text:"Writing Task 1 Academic — Welcome", tag:"writing", due:"2026-06-21" }
+      ]}
+    ]
+  },
+  {
+    id:"w3", week: 3, label: "Week 3", dates: "June 22–28", key: "Complete all Writing Task 1 Academic modules",
+    days: [
+      { date: "Mon Jun 22", iso:"2026-06-22", tasks: [{ id:"w3d1t1", text:"Writing Task 1 Academic — Question Types and Marking Criteria", tag:"writing", due:"2026-06-22" }] },
+      { date: "Tue Jun 23", iso:"2026-06-23", tasks: [{ id:"w3d2t1", text:"Writing Task 1 Academic — Analyse Graphs, Charts and Tables", tag:"writing", due:"2026-06-23" }] },
+      { date: "Wed Jun 24", iso:"2026-06-24", tasks: [{ id:"w3d3t1", text:"Writing Task 1 Academic — Planning, Structure and Identifying Key Features", tag:"writing", due:"2026-06-24" }] },
+      { date: "Thu Jun 25", iso:"2026-06-25", tasks: [{ id:"w3d4t1", text:"Writing Task 1 Academic — Introductions and Overviews", tag:"writing", due:"2026-06-25" }] },
+      { date: "Fri Jun 26", iso:"2026-06-26", tasks: [{ id:"w3d5t1", text:"Writing Task 1 Academic — Details Paragraphs", tag:"writing", due:"2026-06-26" }] },
+      { date: "Sat Jun 27", iso:"2026-06-27", tasks: [
+        { id:"w3d6t1", text:"Writing Task 1 Academic — Line Graphs and Bar Charts", tag:"writing", due:"2026-06-27" },
+        { id:"w3d6t2", text:"Writing Task 1 Academic — Pie Charts and Tables", tag:"writing", due:"2026-06-27" }
+      ]},
+      { date: "Sun Jun 28", iso:"2026-06-28", tasks: [
+        { id:"w3d7t1", text:"Writing Task 1 Academic — Multiple Graphs", tag:"writing", due:"2026-06-28" },
+        { id:"w3d7t2", text:"Writing Task 1 Academic — Grammar and Vocabulary Guide", tag:"writing", due:"2026-06-28" }
+      ]}
+    ]
+  },
+  {
+    id:"w4", week: 4, label: "Week 4", dates: "Jun 29 – Jul 5", key: "Complete Writing Task 1, submit Feedback Session 2, begin Listening",
+    days: [
+      { date: "Mon Jun 29", iso:"2026-06-29", tasks: [{ id:"w4d1t1", text:"Writing Task 1 Academic — Process Questions", tag:"writing", due:"2026-06-29" }] },
+      { date: "Tue Jun 30", iso:"2026-06-30", tasks: [{ id:"w4d2t1", text:"Writing Task 1 Academic — Maps Questions ✅ All 12 T1 modules done!", tag:"writing", due:"2026-06-30" }] },
+      { date: "Wed Jul 1", iso:"2026-07-01", tasks: [
+        { id:"w4d3t1", text:"⭐ FEEDBACK SESSION 2: Submit Task 1 Academic (graph/chart)", tag:"feedback", due:"2026-07-01" },
+        { id:"w4d3t2", text:"Listening — Summary Completion", tag:"listening", due:"2026-07-01" }
+      ]},
+      { date: "Thu Jul 2", iso:"2026-07-02", tasks: [{ id:"w4d4t1", text:"Listening — Multiple Choice", tag:"listening", due:"2026-07-02" }] },
+      { date: "Fri Jul 3", iso:"2026-07-03", tasks: [{ id:"w4d5t1", text:"Listening — Table Completion", tag:"listening", due:"2026-07-03" }] },
+      { date: "Sat Jul 4", iso:"2026-07-04", tasks: [
+        { id:"w4d6t1", text:"Listening — Sentence Completion", tag:"listening", due:"2026-07-04" },
+        { id:"w4d6t2", text:"Listening — Matching", tag:"listening", due:"2026-07-04" }
+      ]},
+      { date: "Sun Jul 5", iso:"2026-07-05", tasks: [
+        { id:"w4d7t1", text:"Listening — Labelling Maps or Plans", tag:"listening", due:"2026-07-05" },
+        { id:"w4d7t2", text:"Listening — Short Answer", tag:"listening", due:"2026-07-05" }
+      ]}
+    ]
+  },
+  {
+    id:"w5", week: 5, label: "Week 5", dates: "Jul 6–12", key: "Complete all Listening modules, begin Speaking",
+    days: [
+      { date: "Mon Jul 6", iso:"2026-07-06", tasks: [{ id:"w5d1t1", text:"Listening — Form Filling", tag:"listening", due:"2026-07-06" }] },
+      { date: "Tue Jul 7", iso:"2026-07-07", tasks: [{ id:"w5d2t1", text:"Listening — Prediction", tag:"listening", due:"2026-07-07" }] },
+      { date: "Wed Jul 8", iso:"2026-07-08", tasks: [{ id:"w5d3t1", text:"Listening — Synonyms and Paraphrasing", tag:"listening", due:"2026-07-08" }] },
+      { date: "Thu Jul 9", iso:"2026-07-09", tasks: [{ id:"w5d4t1", text:"Listening — Word Limit", tag:"listening", due:"2026-07-09" }] },
+      { date: "Fri Jul 10", iso:"2026-07-10", tasks: [{ id:"w5d5t1", text:"Listening — Numbers", tag:"listening", due:"2026-07-10" }] },
+      { date: "Sat Jul 11", iso:"2026-07-11", tasks: [
+        { id:"w5d6t1", text:"Listening — Letters", tag:"listening", due:"2026-07-11" },
+        { id:"w5d6t2", text:"Listening — Addresses", tag:"listening", due:"2026-07-11" }
+      ]},
+      { date: "Sun Jul 12", iso:"2026-07-12", tasks: [
+        { id:"w5d7t1", text:"Listening — Dates", tag:"listening", due:"2026-07-12" },
+        { id:"w5d7t2", text:"Listening — Connected Speech", tag:"listening", due:"2026-07-12" }
+      ]}
+    ]
+  },
+  {
+    id:"w6", week: 6, label: "Week 6 ⚡", dates: "Jul 13–19", key: "MOST INTENSIVE WEEK — Complete Listening, all Speaking, begin Reading, Feedback Session 3",
+    days: [
+      { date: "Mon Jul 13", iso:"2026-07-13", tasks: [{ id:"w6d1t1", text:"Listening — Signposting", tag:"listening", due:"2026-07-13" }] },
+      { date: "Tue Jul 14", iso:"2026-07-14", tasks: [{ id:"w6d2t1", text:"Listening — Vocabulary", tag:"listening", due:"2026-07-14" }] },
+      { date: "Wed Jul 15", iso:"2026-07-15", tasks: [{ id:"w6d3t1", text:"Listening — Practice ✅ All 20 Listening modules done!", tag:"listening", due:"2026-07-15" }] },
+      { date: "Thu Jul 16", iso:"2026-07-16", tasks: [
+        { id:"w6d4t1", text:"⭐ FEEDBACK SESSION 3: Submit Task 2 Discussion Essay", tag:"feedback", due:"2026-07-16" },
+        { id:"w6d4t2", text:"Speaking — Overview", tag:"speaking", due:"2026-07-16" }
+      ]},
+      { date: "Fri Jul 17", iso:"2026-07-17", tasks: [{ id:"w6d5t1", text:"Speaking — Think Like an Examiner", tag:"speaking", due:"2026-07-17" }] },
+      { date: "Sat Jul 18", iso:"2026-07-18", tasks: [
+        { id:"w6d6t1", text:"Speaking — Everything You Need to Know About Part 1", tag:"speaking", due:"2026-07-18" },
+        { id:"w6d6t2", text:"Speaking — My Unique Part 2 Strategy", tag:"speaking", due:"2026-07-18" }
+      ]},
+      { date: "Sun Jul 19", iso:"2026-07-19", tasks: [
+        { id:"w6d7t1", text:"Speaking — Everything You Need to Know About Part 3", tag:"speaking", due:"2026-07-19" },
+        { id:"w6d7t2", text:"Speaking — Vocabulary", tag:"speaking", due:"2026-07-19" }
+      ]}
+    ]
+  },
+  {
+    id:"w7", week: 7, label: "Week 7 🏁", dates: "Jul 20–24", key: "FINAL WEEK — Complete Speaking + Reading, Feedback Session 4, both 1-1 lessons",
+    days: [
+      { date: "Mon Jul 20", iso:"2026-07-20", tasks: [{ id:"w7d1t1", text:"Speaking — Grammar", tag:"speaking", due:"2026-07-20" }] },
+      { date: "Tue Jul 21", iso:"2026-07-21", tasks: [{ id:"w7d2t1", text:"Speaking — Pronunciation", tag:"speaking", due:"2026-07-21" }] },
+      { date: "Wed Jul 22", iso:"2026-07-22", tasks: [{ id:"w7d3t1", text:"Speaking — Fluency and Coherence", tag:"speaking", due:"2026-07-22" }] },
+      { date: "Thu Jul 23", iso:"2026-07-23", tasks: [
+        { id:"w7d4t1", text:"Speaking — Practice and Final Test Day ✅ All 10 Speaking modules done!", tag:"speaking", due:"2026-07-23" },
+        { id:"w7d4t2", text:"⭐ FEEDBACK SESSION 4: Submit Task 1 Academic (process/map)", tag:"feedback", due:"2026-07-23" }
+      ]},
+      { date: "Fri Jul 24", iso:"2026-07-24", tasks: [
+        { id:"w7d5t1", text:"🎯 1-1 LESSON 1: Mock Speaking Test (30 min) — book in advance!", tag:"speaking", due:"2026-07-24" },
+        { id:"w7d5t2", text:"🎯 1-1 LESSON 2: Personalised Lesson (50 min) — address specific weaknesses", tag:"speaking", due:"2026-07-24" }
+      ]}
+    ]
+  }
+];
+
+const QUOTES = [
+  { text: "The secret of getting ahead is getting started. The secret of getting started is breaking your complex overwhelming tasks into small manageable tasks, and then starting on the first one.", attr: "Mark Twain" },
+  { text: "Success is not final, failure is not fatal: it is the courage to continue that counts.", attr: "Winston Churchill" },
+  { text: "You don't have to be great to start, but you have to start to be great.", attr: "Zig Ziglar" },
+  { text: "Every expert was once a beginner. Band 7 is not a gift — it is earned one module at a time.", attr: "IELTS Advantage" },
+  { text: "Indeed, with every hardship comes ease. Verily, with every hardship comes ease.", attr: "Quran 94:5–6" },
+  { text: "The man who moves a mountain begins by carrying away small stones.", attr: "Confucius" },
+  { text: "Discipline is doing what needs to be done, even if you don't want to do it.", attr: "Unknown" },
+  { text: "Your 04:00 study session is the investment that future-you will thank you for.", attr: "For Wawan" },
+  { text: "وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا — Whoever is mindful of Allah, He will make a way out for them.", attr: "Quran 65:2" },
+  { text: "63 hours stands between Band 6 and Band 7. You have already committed to them. Now execute.", attr: "Study Roadmap" }
+];
+
+const BADGES_DEF = [
+  { id:"first_session", icon:"🔥", name:"First Session", sub:"Complete any study task", xp:50 },
+  { id:"vocab_10", icon:"📚", name:"Word Collector", sub:"Add 10 vocabulary words", xp:100 },
+  { id:"vocab_50", icon:"🧠", name:"Vocab Master", sub:"Add 50 words", xp:250 },
+  { id:"mock_1", icon:"📝", name:"Test Taker", sub:"Log first mock test", xp:100 },
+  { id:"week1_done", icon:"🗓️", name:"Week 1 Champion", sub:"Complete all Week 1 tasks", xp:150 },
+  { id:"writing_log", icon:"✍️", name:"Essay Logger", sub:"Log first writing entry", xp:75 },
+  { id:"fs1_done", icon:"📨", name:"Feedback Seeker", sub:"Submit Feedback Session 1", xp:200 },
+  { id:"listening_done", icon:"🎧", name:"Listening Master", sub:"Complete all 20 Listening modules", xp:400 },
+  { id:"speaking_done", icon:"🗣️", name:"Speaking Master", sub:"Complete all 10 Speaking modules", xp:350 },
+  { id:"writing_done", icon:"🖊️", name:"Writing Master", sub:"Complete all Writing modules", xp:400 },
+  { id:"band6", icon:"⭐", name:"Band 6 Mock", sub:"Score 6.0+ overall in a mock test", xp:300 },
+  { id:"band7", icon:"🏆", name:"Band 7 Target!", sub:"Score 7.0+ overall in a mock test", xp:1000 }
+];
+
+// ═══════════════ STATE / STORAGE ═══════════════
+function ls(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){return d;} }
+function ss(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+
+let tasks = ls('ielts_tasks', {});           // { taskId: true/false }
+let vocab = ls('ielts_vocab', []);
+let mockTests = ls('ielts_mocks', []);
+let writings = ls('ielts_writings', []);
+let feedbackSessions = ls('ielts_fs', [false,false,false,false]);
+let earnedBadges = ls('ielts_badges', []);
+let WEEK_PLAN = ls('ielts_plan', null) || JSON.parse(JSON.stringify(DEFAULT_WEEK_PLAN));
+let planFilter = 'all';
+let editingTaskId = null;
+
+function savePlan(){ ss('ielts_plan', WEEK_PLAN); }
+
+// ═══════════════ DATE HELPERS ═══════════════
+function todayISO(){ return new Date().toISOString().split('T')[0]; }
+function daysBetween(iso1, iso2){
+  const d1 = new Date(iso1+'T00:00:00');
+  const d2 = new Date(iso2+'T00:00:00');
+  return Math.round((d2-d1)/(1000*60*60*24));
+}
+function isOverdue(task){
+  if(!task.due) return false;
+  if(tasks[task.id]) return false; // done tasks are never overdue
+  return daysBetween(task.due, todayISO()) > 0;
+}
+function isDueSoon(task){
+  if(!task.due || tasks[task.id]) return false;
+  const diff = daysBetween(todayISO(), task.due);
+  return diff >= 0 && diff <= 2;
+}
+function formatDateShort(iso){
+  if(!iso) return '—';
+  const d = new Date(iso+'T00:00:00');
+  return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+}
+function getAllTasksFlat(){
+  return WEEK_PLAN.flatMap(w=>w.days.flatMap(d=>d.tasks.map(t=>({...t, weekId:w.id, weekLabel:w.label, dayDate:d.date}))));
+}
+function getOverdueTasks(){
+  return getAllTasksFlat().filter(t=>isOverdue(t));
+}
+
+// ═══════════════ NAVIGATION ═══════════════
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(window.event && window.event.target) window.event.target.closest('.nav-tab')?.classList.add('active');
+  if(id==='plan') renderPlan();
+  if(id==='analytics') renderAnalytics();
+  if(id==='badges') renderBadges();
+  if(id==='vocab') renderVocab();
+  if(id==='mocktest') renderMockHistory();
+  if(id==='writing') renderWritingLog();
+  if(id==='motivation') newQuote();
+  if(id==='dashboard') refreshDashboard();
+}
+
+function toggleTheme(){
+  const t = document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',t);
+}
+
+// ═══════════════ COUNTDOWN ═══════════════
+function updateCountdown(){
+  const test = new Date('2026-07-25');
+  const now = new Date();
+  const diff = Math.ceil((test-now)/(1000*60*60*24));
+  const total = 45; // approx days from Jun 10
+  const elapsed = Math.max(0, total - diff);
+  const pct = Math.min(100, (elapsed/total)*100);
+  document.getElementById('daysLeft').textContent = Math.max(0, diff);
+  const circ = 238.76;
+  document.getElementById('ringCircle').style.strokeDashoffset = circ - (circ * pct / 100);
+}
+
+// ═══════════════ DASHBOARD ═══════════════
+function refreshDashboard(){
+  updateCountdown();
+  const allTasks = getAllTasksFlat();
+  const done = allTasks.filter(t=>tasks[t.id]).length;
+
+  let lisD=0,lisT=0,wrtD=0,wrtT=0,spkD=0,spkT=0,rdgD=0,rdgT=0;
+  allTasks.forEach(t=>{
+    if(t.tag==='listening'){ lisT++; if(tasks[t.id]) lisD++; }
+    if(t.tag==='writing'){ wrtT++; if(tasks[t.id]) wrtD++; }
+    if(t.tag==='speaking'){ spkT++; if(tasks[t.id]) spkD++; }
+    if(t.tag==='reading'){ rdgT++; if(tasks[t.id]) rdgD++; }
+  });
+  setText('lisprog',`${lisD}/${lisT||20}`);
+  setText('lisbar',null, w=>{w.style.width=(lisT?Math.min(100,(lisD/lisT)*100):0)+'%'});
+  setText('wt1prog',`${Math.min(Math.floor(wrtD/2),12)}/12`);
+  setText('wt1bar',null,w=>{w.style.width=(wrtT?Math.min(100,(wrtD/wrtT)*50):0)+'%'});
+  setText('wt2prog',`${Math.min(Math.ceil(wrtD/2),12)}/12`);
+  setText('wt2bar',null,w=>{w.style.width=(wrtT?Math.min(100,(wrtD/wrtT)*50):0)+'%'});
+  setText('spkprog',`${spkD}/${spkT||10}`);
+  setText('spkbar',null,w=>{w.style.width=(spkT?Math.min(100,(spkD/spkT)*100):0)+'%'});
+  setText('rdgprog',`${rdgD}/${rdgT||12}`);
+  setText('rdgbar',null,w=>{w.style.width=(rdgT?Math.min(100,(rdgD/rdgT)*100):0)+'%'});
+
+  feedbackSessions.forEach((d,i)=>{
+    const el=document.getElementById(`fs${i+1}dot`);
+    if(el) el.style.background=d?'var(--green)':'var(--red)';
+  });
+
+  renderOverdueWidget();
+  initRadarChart();
+}
+
+function renderOverdueWidget(){
+  const overdue = getOverdueTasks();
+  const card = document.getElementById('overdueCard');
+  const list = document.getElementById('overdueList');
+  const count = document.getElementById('overdueCount');
+  if(!card) return;
+  if(!overdue.length){ card.style.display='none'; return; }
+  card.style.display='block';
+  count.textContent = overdue.length;
+  list.innerHTML = overdue.slice(0,6).map(t=>{
+    const lateDays = daysBetween(t.due, todayISO());
+    return `<div class="overdue-mini">
+      <div style="flex:1;min-width:0"><span class="task-tag tag-${t.tag}" style="margin-right:6px">${t.tag}</span>${t.text}</div>
+      <div class="days-late">${lateDays} hari telat</div>
+    </div>`;
+  }).join('') + (overdue.length>6?`<div style="font-size:11px;color:var(--muted);margin-top:4px">+${overdue.length-6} lainnya — buka Study Plan</div>`:'');
+}
+
+function setText(id,val,fn){
+  const el=document.getElementById(id);
+  if(!el) return;
+  if(val!==null) el.textContent=val;
+  if(fn) fn(el);
+}
+
+function toggleFS(n){
+  feedbackSessions[n-1]=!feedbackSessions[n-1];
+  ss('ielts_fs',feedbackSessions);
+  refreshDashboard();
+  toast(feedbackSessions[n-1]?`Feedback Session ${n} marked submitted ✅`:`Session ${n} unmarked`);
+  checkBadges();
+}
+
+// ═══════════════ RADAR CHART ═══════════════
+let radarChartInst = null;
+function initRadarChart(){
+  const ctx = document.getElementById('radarChart');
+  if(!ctx) return;
+  if(radarChartInst) radarChartInst.destroy();
+  radarChartInst = new Chart(ctx, {
+    type:'radar',
+    data:{
+      labels:['Listening','Reading','Writing T1','Writing T2','Speaking'],
+      datasets:[
+        { label:'Current', data:[5.5,6.0,6.0,6.0,6.0], backgroundColor:'rgba(79,124,255,0.15)', borderColor:'#4f7cff', borderWidth:2, pointBackgroundColor:'#4f7cff' },
+        { label:'Target', data:[7.0,7.0,7.0,7.0,7.0], backgroundColor:'rgba(124,58,237,0.08)', borderColor:'#7c3aed', borderWidth:2, borderDash:[5,4], pointBackgroundColor:'#7c3aed' }
+      ]
+    },
+    options:{ responsive:true, maintainAspectRatio:false, scales:{r:{min:4,max:9,ticks:{display:false},grid:{color:'rgba(255,255,255,0.07)'},pointLabels:{color:'#9ca3af',font:{size:11}}}}, plugins:{legend:{labels:{color:'#9ca3af',font:{size:11}}}} }
+  });
+}
+
+// ═══════════════ STUDY PLAN — RENDER ═══════════════
+function setPlanFilter(f, btn){
+  planFilter = f;
+  document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  renderPlan();
+}
+
+function taskMatchesFilter(t){
+  if(planFilter==='all') return true;
+  if(planFilter==='done') return !!tasks[t.id];
+  if(planFilter==='overdue') return isOverdue(t);
+  if(planFilter==='upcoming') return !tasks[t.id] && !isOverdue(t);
+  return true;
+}
+
+function renderPlan(){
+  const c = document.getElementById('weekPlansContainer');
+  if(!c) return;
+  const allTasks = getAllTasksFlat();
+  const done = allTasks.filter(t=>tasks[t.id]).length;
+  const pct = allTasks.length ? Math.round((done/allTasks.length)*100) : 0;
+  const overallBar = document.getElementById('overallBar');
+  const overallPct = document.getElementById('overallPct');
+  const overallCount = document.getElementById('overallCount');
+  if(overallBar) overallBar.style.width=pct+'%';
+  if(overallPct) overallPct.textContent=pct+'%';
+  if(overallCount) overallCount.textContent=`${done}/${allTasks.length} sessions done`;
+
+  const overdueN = getOverdueTasks().length;
+  const fc = document.getElementById('filterOverdueCount');
+  if(fc) fc.textContent = overdueN;
+
+  c.innerHTML = WEEK_PLAN.map((wk,wi)=>{
+    const wTasks = wk.days.flatMap(d=>d.tasks);
+    const wDone = wTasks.filter(t=>tasks[t.id]).length;
+    const wPct = wTasks.length ? Math.round((wDone/wTasks.length)*100) : 0;
+    const wOverdue = wTasks.filter(t=>isOverdue(t)).length;
+
+    const days = wk.days.map((day,di)=>{
+      const visibleTasks = day.tasks.filter(taskMatchesFilter);
+      if(planFilter!=='all' && !visibleTasks.length) return '';
+      const taskRows = visibleTasks.map(t=>{
+        const overdue = isOverdue(t);
+        const soon = isDueSoon(t);
+        const doneFlag = !!tasks[t.id];
+        let badgeClass = doneFlag?'due-done':(overdue?'due-late':(soon?'due-soon':'due-ok'));
+        let badgeText = doneFlag?'Selesai':(overdue?`Telat ${daysBetween(t.due, todayISO())}d`:formatDateShort(t.due));
+        const isEditing = editingTaskId===t.id;
+        return `
+          <div class="task-row-edit${overdue?' is-overdue':''}">
+            <div class="task-cb" style="cursor:pointer;margin-top:2px" onclick="toggleTask('${t.id}')">${doneFlag?'✓':''}</div>
+            <div class="task-main">
+              ${isEditing ? `
+                <input class="edit-inline-input" id="editText_${t.id}" value="${t.text.replace(/"/g,'&quot;')}" style="margin-bottom:6px">
+                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+                  <input type="date" class="edit-inline-input" id="editDue_${t.id}" value="${t.due||''}" style="width:auto">
+                  <select class="edit-inline-input" id="editTag_${t.id}" style="width:auto">
+                    ${['writing','listening','reading','speaking','feedback'].map(tg=>`<option value="${tg}" ${t.tag===tg?'selected':''}>${tg}</option>`).join('')}
+                  </select>
+                  <button class="btn btn-sm btn-primary" onclick="saveTaskEdit('${t.id}')">Simpan</button>
+                  <button class="btn btn-sm btn-outline" onclick="cancelTaskEdit()">Batal</button>
+                </div>
+              ` : `
+                <div class="task-text" style="${doneFlag?'text-decoration:line-through;color:var(--muted)':''}">${t.text} <span class="task-tag tag-${t.tag}">${t.tag}</span></div>
+                <div style="margin-top:4px"><span class="task-due-badge ${badgeClass}"><i class="fa fa-clock" style="font-size:9px"></i> ${badgeText}</span></div>
+              `}
+            </div>
+            ${!isEditing ? `
+              <button class="icon-btn" title="Edit" onclick="startTaskEdit('${t.id}')"><i class="fa fa-pen"></i></button>
+              <button class="icon-btn danger" title="Hapus" onclick="deleteTask('${wi}',${di},'${t.id}')"><i class="fa fa-trash"></i></button>
+            ` : ''}
+          </div>`;
+      }).join('');
+      if(!taskRows) return '';
+      return `
+      <div class="day-row">
+        <div class="day-name">${day.date}</div>
+        ${taskRows}
+        <button class="week-add-day-btn" onclick="openAddTaskForm('${wi}',${di})"><i class="fa fa-plus"></i> Tambah task di hari ini</button>
+        <div id="addTaskForm_${wi}_${di}" style="display:none" class="add-task-form">
+          <div class="add-task-form-row">
+            <input type="text" id="newTaskText_${wi}_${di}" placeholder="Nama task...">
+            <input type="date" id="newTaskDue_${wi}_${di}" value="${day.iso||''}">
+            <select id="newTaskTag_${wi}_${di}">
+              <option value="writing">writing</option><option value="listening">listening</option>
+              <option value="reading">reading</option><option value="speaking">speaking</option><option value="feedback">feedback</option>
+            </select>
+            <button class="btn btn-sm btn-primary" onclick="addTask('${wi}',${di})">Tambah</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+
+    if(planFilter!=='all' && !days.replace(/\s/g,'')) return '';
+
+    return `
+      <div class="week-card">
+        <div class="week-header" onclick="toggleWeek(${wi})">
+          <span class="week-badge">${wk.label}</span>
+          <div style="flex:1">
+            <div class="week-title">${wk.dates}</div>
+            <div class="week-meta">${wk.key}</div>
+          </div>
+          ${wOverdue>0?`<span class="tag-pill" style="background:rgba(239,68,68,.15);color:var(--red)"><i class="fa fa-triangle-exclamation"></i> ${wOverdue} telat</span>`:''}
+          <div style="font-size:13px;font-weight:600;color:${wPct===100?'var(--green)':'var(--accent)'}">${wDone}/${wTasks.length} &nbsp;${wPct===100?'✅':''}</div>
+          <button class="icon-btn danger" title="Hapus week ini" onclick="event.stopPropagation();deleteWeek('${wi}')"><i class="fa fa-trash"></i></button>
+        </div>
+        <div class="week-progress-bar"><div class="week-progress-fill" style="width:${wPct}%"></div></div>
+        <div class="week-body" id="week-body-${wi}">${days}</div>
+      </div>`;
+  }).join('');
+}
+
+function toggleWeek(i){
+  const b=document.getElementById(`week-body-${i}`);
+  if(b) b.classList.toggle('open');
+}
+
+function toggleTask(id){
+  tasks[id]=!tasks[id];
+  ss('ielts_tasks',tasks);
+  renderPlan();
+  refreshDashboard();
+  checkBadges();
+  if(tasks[id]) toast('Session complete! +10 XP 🎯');
+}
+
+// ── CRUD: edit existing task ──
+function startTaskEdit(id){
+  editingTaskId = id;
+  renderPlan();
+}
+function cancelTaskEdit(){
+  editingTaskId = null;
+  renderPlan();
+}
+function saveTaskEdit(id){
+  const text = document.getElementById(`editText_${id}`).value.trim();
+  const due = document.getElementById(`editDue_${id}`).value;
+  const tag = document.getElementById(`editTag_${id}`).value;
+  if(!text){ toast('Nama task tidak boleh kosong'); return; }
+  WEEK_PLAN.forEach(wk=>wk.days.forEach(d=>d.tasks.forEach(t=>{
+    if(t.id===id){ t.text=text; t.due=due; t.tag=tag; }
+  })));
+  savePlan();
+  editingTaskId = null;
+  renderPlan();
+  refreshDashboard();
+  toast('Task diperbarui ✏️');
+}
+
+// ── CRUD: delete task ──
+function deleteTask(wi,di,id){
+  if(!confirm('Hapus task ini?')) return;
+  const wk = WEEK_PLAN[wi];
+  wk.days[di].tasks = wk.days[di].tasks.filter(t=>t.id!==id);
+  delete tasks[id];
+  ss('ielts_tasks',tasks);
+  savePlan();
+  renderPlan();
+  refreshDashboard();
+  toast('Task dihapus 🗑️');
+}
+
+// ── CRUD: add task to a specific day ──
+function openAddTaskForm(wi,di){
+  const f = document.getElementById(`addTaskForm_${wi}_${di}`);
+  if(f) f.style.display = f.style.display==='none' ? 'block' : 'none';
+}
+function addTask(wi,di){
+  const textEl = document.getElementById(`newTaskText_${wi}_${di}`);
+  const dueEl = document.getElementById(`newTaskDue_${wi}_${di}`);
+  const tagEl = document.getElementById(`newTaskTag_${wi}_${di}`);
+  const text = textEl.value.trim();
+  if(!text){ toast('Isi nama task dulu'); return; }
+  const newId = 'custom_'+Date.now()+'_'+Math.floor(Math.random()*1000);
+  WEEK_PLAN[wi].days[di].tasks.push({ id:newId, text, tag:tagEl.value, due:dueEl.value||null });
+  savePlan();
+  textEl.value='';
+  renderPlan();
+  refreshDashboard();
+  toast('Task baru ditambahkan ➕');
+}
+
+// ── CRUD: add new week ──
+function openAddWeekForm(){
+  const f = document.getElementById('addWeekForm');
+  if(f) f.style.display = f.style.display==='none' ? 'block' : 'none';
+}
+function addWeek(){
+  const label = document.getElementById('newWeekLabel').value.trim() || `Week ${WEEK_PLAN.length+1}`;
+  const key = document.getElementById('newWeekKey').value.trim() || 'Target belum diisi';
+  const newId = 'week_'+Date.now();
+  WEEK_PLAN.push({
+    id:newId, week:WEEK_PLAN.length+1, label, dates:'Custom', key,
+    days:[{ date:'Hari 1', iso:todayISO(), tasks:[] }]
+  });
+  savePlan();
+  document.getElementById('newWeekLabel').value='';
+  document.getElementById('newWeekKey').value='';
+  document.getElementById('addWeekForm').style.display='none';
+  renderPlan();
+  toast('Week baru ditambahkan 🗓️');
+}
+function deleteWeek(wi){
+  if(!confirm('Hapus week ini beserta semua tasknya?')) return;
+  const wk = WEEK_PLAN[wi];
+  wk.days.forEach(d=>d.tasks.forEach(t=>delete tasks[t.id]));
+  ss('ielts_tasks',tasks);
+  WEEK_PLAN.splice(wi,1);
+  savePlan();
+  renderPlan();
+  refreshDashboard();
+  toast('Week dihapus 🗑️');
+}
+
+// ── Export / Import / Reset ──
+function exportPlanData(){
+  const data = { WEEK_PLAN, tasks, vocab, mockTests, writings, feedbackSessions, earnedBadges, exportedAt:new Date().toISOString() };
+  const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href=url; a.download=`ielts-progress-${todayISO()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  toast('Data berhasil di-export 📥');
+}
+function importPlanData(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    try{
+      const data = JSON.parse(ev.target.result);
+      if(data.WEEK_PLAN) WEEK_PLAN = data.WEEK_PLAN;
+      if(data.tasks) tasks = data.tasks;
+      if(data.vocab) vocab = data.vocab;
+      if(data.mockTests) mockTests = data.mockTests;
+      if(data.writings) writings = data.writings;
+      if(data.feedbackSessions) feedbackSessions = data.feedbackSessions;
+      if(data.earnedBadges) earnedBadges = data.earnedBadges;
+      savePlan(); ss('ielts_tasks',tasks); ss('ielts_vocab',vocab); ss('ielts_mocks',mockTests);
+      ss('ielts_writings',writings); ss('ielts_fs',feedbackSessions); ss('ielts_badges',earnedBadges);
+      renderPlan(); refreshDashboard();
+      toast('Data berhasil di-import ✅');
+    }catch(err){ toast('File tidak valid ❌'); }
+  };
+  reader.readAsText(file);
+  e.target.value='';
+}
+function resetPlanData(){
+  if(!confirm('Reset semua progress study plan ke default? Vocab, mock test, dan writing log TIDAK akan terhapus.')) return;
+  WEEK_PLAN = JSON.parse(JSON.stringify(DEFAULT_WEEK_PLAN));
+  tasks = {};
+  feedbackSessions = [false,false,false,false];
+  savePlan(); ss('ielts_tasks',tasks); ss('ielts_fs',feedbackSessions);
+  renderPlan(); refreshDashboard();
+  toast('Study plan direset ke default 🔄');
+}
+
+// ═══════════════ MOCK TEST ═══════════════
+function calcOverall(){
+  const vals=['lisScore','rdgScore','wrtScore','spkScore'].map(id=>parseFloat(document.getElementById(id).value)||0);
+  const avg=vals.reduce((a,b)=>a+b,0)/4;
+  const rounded=Math.round(avg*2)/2;
+  document.getElementById('overallBand').textContent=rounded>0?rounded.toFixed(1):'—';
+}
+
+function saveMockTest(){
+  const l=parseFloat(document.getElementById('lisScore').value)||0;
+  const r=parseFloat(document.getElementById('rdgScore').value)||0;
+  const w=parseFloat(document.getElementById('wrtScore').value)||0;
+  const s=parseFloat(document.getElementById('spkScore').value)||0;
+  if(!l&&!r&&!w&&!s){toast('Enter at least one score');return;}
+  const overall=Math.round(((l+r+w+s)/4)*2)/2;
+  mockTests.push({date:new Date().toLocaleDateString('en-GB'),l,r,w,s,overall});
+  ss('ielts_mocks',mockTests);
+  renderMockHistory();
+  checkBadges();
+  toast(`Mock test saved! Overall Band: ${overall.toFixed(1)} 📊`);
+}
+
+function clearMockInputs(){
+  ['lisScore','rdgScore','wrtScore','spkScore'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('overallBand').textContent='—';
+}
+
+function renderMockHistory(){
+  const c=document.getElementById('mockHistory');
+  const tc=document.getElementById('trendChart');
+  if(!c) return;
+  if(!mockTests.length){c.innerHTML='<div class="empty">No tests saved yet.</div>';return;}
+  c.innerHTML=mockTests.slice().reverse().map((t,i)=>`
+    <div style="background:var(--surface2);border-radius:10px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-size:11px;color:var(--muted)">${t.date}</div>
+        <div style="font-size:13px;margin-top:4px">L:${t.l} R:${t.r} W:${t.w} S:${t.s}</div>
+      </div>
+      <div style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:${t.overall>=7?'var(--green)':t.overall>=6.5?'var(--orange)':'var(--accent)'}">${t.overall.toFixed(1)}</div>
+    </div>
+  `).join('');
+  if(tc) initTrendChart(tc);
+}
+
+let trendInst=null;
+function initTrendChart(ctx){
+  if(trendInst) trendInst.destroy();
+  const labels=mockTests.map((_,i)=>`Test ${i+1}`);
+  const data=mockTests.map(t=>t.overall);
+  trendInst=new Chart(ctx,{type:'line',data:{labels,datasets:[
+    {label:'Overall Band',data,borderColor:'#4f7cff',backgroundColor:'rgba(79,124,255,0.1)',borderWidth:2,pointRadius:5,fill:true,tension:.3},
+    {label:'Target 7.0',data:labels.map(()=>7),borderColor:'rgba(124,58,237,0.5)',borderDash:[6,4],borderWidth:2,pointRadius:0}
+  ]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{min:4,max:9,grid:{color:'rgba(255,255,255,0.06)'},ticks:{color:'#6b7280'}},x:{grid:{color:'rgba(255,255,255,0.06)'},ticks:{color:'#6b7280'}}},plugins:{legend:{labels:{color:'#9ca3af',font:{size:11}}}}}});
+}
+
+// ═══════════════ WRITING LOG ═══════════════
+function saveWriting(){
+  const type=document.getElementById('wtType').value;
+  const date=document.getElementById('wtDate').value||new Date().toLocaleDateString('en-GB');
+  const band=parseFloat(document.getElementById('wtBand').value)||0;
+  const tr=parseFloat(document.getElementById('crTR').value)||0;
+  const cc=parseFloat(document.getElementById('crCC').value)||0;
+  const lr=parseFloat(document.getElementById('crLR').value)||0;
+  const gra=parseFloat(document.getElementById('crGRA').value)||0;
+  const notes=document.getElementById('wtNotes').value;
+  writings.push({type,date,band,tr,cc,lr,gra,notes});
+  ss('ielts_writings',writings);
+  renderWritingLog();
+  checkBadges();
+  toast('Writing entry saved! ✍️');
+}
+
+function renderWritingLog(){
+  const c=document.getElementById('writingLog');
+  if(!c) return;
+  if(!writings.length){c.innerHTML='<div class="empty">No writing entries yet.</div>';return;}
+  c.innerHTML=writings.slice().reverse().map((w,i)=>`
+    <div class="writing-entry">
+      <div class="writing-entry-head">
+        <div>
+          <span class="type">${w.type}</span>
+          <span style="font-size:11px;color:var(--muted);margin-left:8px">${w.date}</span>
+        </div>
+        <div class="band" style="color:${w.band>=7?'var(--green)':w.band>=6?'var(--orange)':'var(--red)'}">${w.band||'?'}</div>
+      </div>
+      ${w.notes?`<div style="font-size:13px;color:var(--muted);margin-bottom:8px">${w.notes}</div>`:''}
+      ${(w.tr||w.cc||w.lr||w.gra)?`<div class="criteria-grid">
+        <div class="crit-box"><div class="crit-score" style="color:var(--accent)">${w.tr||'—'}</div><div class="crit-label">Task Response</div></div>
+        <div class="crit-box"><div class="crit-score" style="color:var(--teal)">${w.cc||'—'}</div><div class="crit-label">Coherence</div></div>
+        <div class="crit-box"><div class="crit-score" style="color:var(--orange)">${w.lr||'—'}</div><div class="crit-label">Lexical</div></div>
+        <div class="crit-box"><div class="crit-score" style="color:var(--green)">${w.gra||'—'}</div><div class="crit-label">Grammar</div></div>
+      </div>`:''}
+    </div>
+  `).join('');
+}
+
+// ═══════════════ VOCABULARY ═══════════════
+function addVocab(){
+  const w=document.getElementById('vWord').value.trim();
+  const m=document.getElementById('vMeaning').value.trim();
+  const e=document.getElementById('vExample').value.trim();
+  const c=document.getElementById('vCat').value;
+  if(!w||!m){toast('Word and meaning required');return;}
+  vocab.push({word:w,meaning:m,example:e,cat:c,mastered:false,added:new Date().toLocaleDateString('en-GB')});
+  ss('ielts_vocab',vocab);
+  document.getElementById('vWord').value='';
+  document.getElementById('vMeaning').value='';
+  document.getElementById('vExample').value='';
+  renderVocab();
+  checkBadges();
+  toast(`"${w}" added to word bank! 📚`);
+}
+
+function renderVocab(){
+  const search=(document.getElementById('vocabSearch')?.value||'').toLowerCase();
+  const cat=document.getElementById('vocabFilter')?.value||'';
+  const mast=document.getElementById('masteredFilter')?.value||'';
+  const filtered=vocab.filter(v=>{
+    if(search&&!v.word.toLowerCase().includes(search)&&!v.meaning.toLowerCase().includes(search)) return false;
+    if(cat&&v.cat!==cat) return false;
+    if(mast==='yes'&&!v.mastered) return false;
+    if(mast==='no'&&v.mastered) return false;
+    return true;
+  });
+  const tb=document.getElementById('vocabBody');
+  const em=document.getElementById('vocabEmpty');
+  const vc=document.getElementById('vocabCount');
+  const mc=document.getElementById('masteredCount');
+  if(vc) vc.textContent=vocab.length;
+  if(mc) mc.textContent=vocab.filter(v=>v.mastered).length;
+  if(!tb) return;
+  if(!filtered.length){tb.innerHTML='';if(em)em.style.display='block';return;}
+  if(em) em.style.display='none';
+  tb.innerHTML=filtered.map((v,i)=>{
+    const realIdx=vocab.indexOf(v);
+    return `<tr>
+      <td style="font-weight:600">${v.word}</td>
+      <td>${v.meaning}</td>
+      <td style="color:var(--muted);font-size:12px;max-width:200px">${v.example||'—'}</td>
+      <td><span style="background:var(--surface2);padding:2px 8px;border-radius:6px;font-size:11px">${v.cat}</span></td>
+      <td>
+        <span class="mastered-dot" style="background:${v.mastered?'var(--green)':'var(--border)'}"></span>
+        ${v.mastered?'<span style="font-size:11px;color:var(--green);margin-left:4px">Mastered</span>':'<span style="font-size:11px;color:var(--muted);margin-left:4px">Learning</span>'}
+      </td>
+      <td>
+        <button class="btn btn-sm btn-outline" onclick="toggleMastered(${realIdx})" style="margin-right:4px">${v.mastered?'Unlearn':'Master'}</button>
+        <button class="btn btn-sm" style="background:rgba(239,68,68,.15);color:#ef4444;border:none;padding:7px 10px;border-radius:8px;cursor:pointer" onclick="deleteVocab(${realIdx})">✕</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function toggleMastered(i){
+  vocab[i].mastered=!vocab[i].mastered;
+  ss('ielts_vocab',vocab);
+  renderVocab();
+  checkBadges();
+  toast(vocab[i].mastered?`"${vocab[i].word}" mastered! 🧠`:`"${vocab[i].word}" moved back to learning`);
+}
+
+function deleteVocab(i){
+  const w=vocab[i].word;
+  vocab.splice(i,1);
+  ss('ielts_vocab',vocab);
+  renderVocab();
+  toast(`"${w}" removed`);
+}
+
+// ═══════════════ ANALYTICS ═══════════════
+let analyticsInst=null, skillsBarInst=null;
+function renderAnalytics(){
+  const allTasks=WEEK_PLAN.flatMap(w=>w.days.flatMap(d=>d.tasks));
+  const done=allTasks.filter(t=>tasks[t.id]).length;
+  const el=id=>document.getElementById(id);
+  if(el('hoursLogged')) el('hoursLogged').textContent=done;
+  if(el('tasksDone')) el('tasksDone').textContent=done;
+  if(el('wordsLearned')) el('wordsLearned').textContent=vocab.length;
+
+  const ac=document.getElementById('analyticsChart');
+  const sc=document.getElementById('skillsBarChart');
+  if(ac){
+    if(analyticsInst) analyticsInst.destroy();
+    const labels=mockTests.map((_,i)=>`Test ${i+1}`);
+    analyticsInst=new Chart(ac,{type:'line',data:{labels,datasets:[
+      {label:'Overall',data:mockTests.map(t=>t.overall),borderColor:'#4f7cff',backgroundColor:'rgba(79,124,255,0.1)',fill:true,tension:.3,borderWidth:2},
+      {label:'Target 7.0',data:labels.map(()=>7),borderColor:'rgba(124,58,237,0.4)',borderDash:[5,4],borderWidth:2,pointRadius:0}
+    ]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{min:4,max:9,ticks:{color:'#6b7280'},grid:{color:'rgba(255,255,255,0.06)'}},x:{ticks:{color:'#6b7280'},grid:{color:'rgba(255,255,255,0.06)'}}},plugins:{legend:{labels:{color:'#9ca3af'}}}}});
+  }
+  if(sc){
+    if(skillsBarInst) skillsBarInst.destroy();
+    skillsBarInst=new Chart(sc,{type:'bar',data:{labels:['Listening','Reading','Writing T1','Writing T2','Speaking'],datasets:[
+      {label:'Current',data:[5.5,6.0,6.0,6.0,6.0],backgroundColor:'rgba(79,124,255,0.7)',borderRadius:6},
+      {label:'Target',data:[7,7,7,7,7],backgroundColor:'rgba(124,58,237,0.3)',borderRadius:6}
+    ]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{min:0,max:9,ticks:{color:'#6b7280'},grid:{color:'rgba(255,255,255,0.06)'}},x:{ticks:{color:'#6b7280'},grid:{color:'rgba(255,255,255,0.06)'}}},plugins:{legend:{labels:{color:'#9ca3af'}}}}});
+  }
+
+  const fg=document.getElementById('forecastGrid');
+  if(fg){
+    const pct=done/63;
+    const skills=[
+      {name:'Listening',cur:5.5,target:7.0,modules:20,tag:'listening'},
+      {name:'Reading',cur:6.0,target:7.0,modules:12,tag:'reading'},
+      {name:'Writing',cur:6.0,target:7.0,modules:24,tag:'writing'},
+      {name:'Speaking',cur:6.0,target:7.0,modules:10,tag:'speaking'}
+    ];
+    fg.innerHTML=skills.map(s=>{
+      const doneM=allTasks.filter(t=>t.tag===s.tag&&tasks[t.id]).length;
+      const prog=Math.round((doneM/s.modules)*100);
+      const proj=(s.cur+(s.target-s.cur)*(doneM/s.modules)).toFixed(1);
+      return `<div class="card" style="padding:14px;text-align:center">
+        <div style="font-size:13px;font-weight:600;margin-bottom:6px">${s.name}</div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;color:var(--accent)">${proj}</div>
+        <div style="font-size:11px;color:var(--muted)">projected band</div>
+        <div class="bar-track" style="margin-top:8px;height:6px"><div class="bar-fill ${s.tag}" style="width:${prog}%"></div></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px">${doneM}/${s.modules} modules</div>
+      </div>`;
+    }).join('');
+  }
+}
+
+// ═══════════════ BADGES ═══════════════
+function getXP(){
+  const allTasks=WEEK_PLAN.flatMap(w=>w.days.flatMap(d=>d.tasks));
+  const sessionXP=allTasks.filter(t=>tasks[t.id]).length*10;
+  const vocabXP=vocab.length*5;
+  const mockXP=mockTests.length*20;
+  const writingXP=writings.length*15;
+  const badgeXP=earnedBadges.reduce((a,id)=>{const b=BADGES_DEF.find(x=>x.id===id);return a+(b?b.xp:0);},0);
+  return sessionXP+vocabXP+mockXP+writingXP+badgeXP;
+}
+
+function renderBadges(){
+  const xp=getXP();
+  const level=Math.floor(xp/500)+1;
+  const pct=((xp%500)/500)*100;
+  const xl=document.getElementById('xpLevel');
+  const xb=document.getElementById('xpBar');
+  const xv=document.getElementById('xpVal');
+  if(xl) xl.textContent=level;
+  if(xb) xb.style.width=pct+'%';
+  if(xv) xv.textContent=xp;
+  const bg=document.getElementById('badgesGrid');
+  if(bg) bg.innerHTML=BADGES_DEF.map(b=>`
+    <div class="badge-card${earnedBadges.includes(b.id)?' earned':''}">
+      <div class="badge-icon">${b.icon}</div>
+      <div class="badge-name">${b.name}</div>
+      <div class="badge-sub">${b.sub}</div>
+      ${earnedBadges.includes(b.id)?`<div style="font-size:10px;color:var(--green);margin-top:4px">+${b.xp} XP</div>`:''}
+    </div>
+  `).join('');
+}
+
+function checkBadges(){
+  const allTasks=WEEK_PLAN.flatMap(w=>w.days.flatMap(d=>d.tasks));
+  const done=allTasks.filter(t=>tasks[t.id]).length;
+  const lisDone=allTasks.filter(t=>t.tag==='listening'&&tasks[t.id]).length;
+  const spkDone=allTasks.filter(t=>t.tag==='speaking'&&tasks[t.id]).length;
+  const wrtDone=allTasks.filter(t=>t.tag==='writing'&&tasks[t.id]).length;
+  const w1Tasks=WEEK_PLAN[0].days.flatMap(d=>d.tasks);
+  const w1Done=w1Tasks.filter(t=>tasks[t.id]).length===w1Tasks.length;
+
+  const checks=[
+    ['first_session', done>=1],
+    ['vocab_10', vocab.length>=10],
+    ['vocab_50', vocab.length>=50],
+    ['mock_1', mockTests.length>=1],
+    ['week1_done', w1Done],
+    ['writing_log', writings.length>=1],
+    ['fs1_done', feedbackSessions[0]],
+    ['listening_done', lisDone>=20],
+    ['speaking_done', spkDone>=10],
+    ['writing_done', wrtDone>=24],
+    ['band6', mockTests.some(t=>t.overall>=6.0)],
+    ['band7', mockTests.some(t=>t.overall>=7.0)]
+  ];
+
+  checks.forEach(([id,cond])=>{
+    if(cond&&!earnedBadges.includes(id)){
+      earnedBadges.push(id);
+      const b=BADGES_DEF.find(x=>x.id===id);
+      if(b) toast(`🏅 Badge unlocked: ${b.name}! +${b.xp} XP`);
+    }
+  });
+  ss('ielts_badges',earnedBadges);
+}
+
+// ═══════════════ MOTIVATION ═══════════════
+function newQuote(){
+  const q=QUOTES[Math.floor(Math.random()*QUOTES.length)];
+  const qt=document.getElementById('quoteText');
+  const qa=document.getElementById('quoteAttr');
+  if(qt) qt.textContent=q.text;
+  if(qa) qa.textContent=`— ${q.attr}`;
+}
+
+// ═══════════════ TOAST ═══════════════
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ═══════════════ INIT ═══════════════
+document.addEventListener('DOMContentLoaded',()=>{
+  updateCountdown();
+  refreshDashboard();
+  renderVocab();
+  renderMockHistory();
+  renderWritingLog();
+  newQuote();
+  renderBadges();
+  checkBadges();
+  setInterval(()=>{ updateCountdown(); refreshDashboard(); }, 60000); // re-check overdue every minute
+  
+  // set today's date on writing form
+  const d=document.getElementById('wtDate');
+  if(d) d.value=new Date().toISOString().split('T')[0];
+});
+</script>
+</body>
+</html>
